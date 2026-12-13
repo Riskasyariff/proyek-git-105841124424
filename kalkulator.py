@@ -1,3 +1,5 @@
+import math
+
 from operasi import bagi, kali, kurang, tambah
 
 OPERASI = {
@@ -6,7 +8,20 @@ OPERASI = {
     "3": ("Kali", kali),
     "4": ("Bagi", bagi),
 }
-JUDUL = "Kalkulator Interaktif - Riwayat"
+JUDUL = "Kalkulator Interaktif - Input Aman dan Riwayat"
+
+
+def baca_angka(prompt):
+    while True:
+        try:
+            angka = float(input(prompt))
+        except ValueError:
+            print("Input harus berupa angka. Gunakan titik untuk desimal.")
+            continue
+        if not math.isfinite(angka):
+            print("Angka harus bernilai terbatas, bukan NaN atau infinity.")
+            continue
+        return angka
 
 
 def main():
@@ -31,11 +46,13 @@ def main():
             if pilihan not in OPERASI:
                 print("Pilihan tidak tersedia.")
                 continue
-            a = float(input("Angka pertama: "))
-            b = float(input("Angka kedua: "))
+            a = baca_angka("Angka pertama: ")
+            b = baca_angka("Angka kedua: ")
             nama, fungsi = OPERASI[pilihan]
             try:
                 hasil = fungsi(a, b)
+                if not math.isfinite(hasil):
+                    raise ValueError("Hasil di luar rentang angka yang didukung.")
             except ValueError as error:
                 print(f"Error: {error}")
                 continue

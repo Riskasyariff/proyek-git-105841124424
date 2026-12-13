@@ -23,6 +23,11 @@ class RiwayatTests(unittest.TestCase):
         output = self.jalankan(["4", "1", "0", "5", "0"])
         self.assertIn("Riwayat masih kosong.", output)
 
+    def test_overflow_tidak_dicatat_setelah_integrasi(self):
+        output = self.jalankan(["3", "1e308", "1e308", "5", "0"])
+        self.assertIn("Error: Hasil di luar rentang", output)
+        self.assertIn("Riwayat masih kosong.", output)
+
     def test_riwayat_tidak_bocor_antar_sesi(self):
         self.jalankan(["1", "1", "1", "0"])
         self.assertIn("Riwayat masih kosong.", self.jalankan(["5", "0"]))
