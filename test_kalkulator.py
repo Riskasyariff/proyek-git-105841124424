@@ -36,6 +36,20 @@ class MenuTests(unittest.TestCase):
         self.assertIn("Hasil Kali: -6.0", output)
         self.assertIn("Sampai jumpa.", output)
 
+    def test_validasi_mengulang_input(self):
+        output = self.jalankan(["1", "abc", "nan", "inf", "1e999", "2", "", "3", "0"])
+        self.assertIn("Input harus berupa angka.", output)
+        self.assertIn("Angka harus bernilai terbatas", output)
+        self.assertIn("Hasil Tambah: 5.0", output)
+
+    def test_overflow_dilaporkan(self):
+        output = self.jalankan(["3", "1e308", "1e308", "0"])
+        self.assertIn("Error: Hasil di luar rentang", output)
+        self.assertNotIn("Hasil Kali:", output)
+
+    def test_interupsi_saat_operand(self):
+        self.assertIn("Input dihentikan.", self.jalankan(["1", KeyboardInterrupt]))
+
 
 class OperasiTests(unittest.TestCase):
     def test_tambah_kurang_negatif_desimal(self):
