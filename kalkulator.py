@@ -1,6 +1,11 @@
-from operasi import kurang, tambah
+from operasi import bagi, kali, kurang, tambah
 
-OPERASI = {"1": ("Tambah", tambah), "2": ("Kurang", kurang)}
+OPERASI = {
+    "1": ("Tambah", tambah),
+    "2": ("Kurang", kurang),
+    "3": ("Kali", kali),
+    "4": ("Bagi", bagi),
+}
 JUDUL = "Kalkulator Interaktif"
 
 
@@ -21,7 +26,12 @@ def main():
             a = float(input("Angka pertama: "))
             b = float(input("Angka kedua: "))
             nama, fungsi = OPERASI[pilihan]
-            print(f"Hasil {nama}: {fungsi(a, b)}")
+            try:
+                hasil = fungsi(a, b)
+            except ValueError as error:
+                print(f"Error: {error}")
+                continue
+            print(f"Hasil {nama}: {hasil}")
     except (EOFError, KeyboardInterrupt):
         print("\nInput dihentikan. Program ditutup.")
 
