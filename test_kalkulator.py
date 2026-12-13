@@ -4,7 +4,7 @@ import unittest
 from unittest.mock import patch
 
 from kalkulator import main
-from operasi import kurang, tambah
+from operasi import bagi, kali, kurang, tambah
 
 
 class MenuTests(unittest.TestCase):
@@ -30,11 +30,23 @@ class MenuTests(unittest.TestCase):
         self.assertIn("Hasil Tambah: 1.5", output)
         self.assertIn("Hasil Kurang: 3.0", output)
 
+    def test_pembagi_nol_tidak_menutup_menu(self):
+        output = self.jalankan(["4", "5", "0", "3", "-2", "3", "0"])
+        self.assertIn("Error: Pembagi tidak boleh nol.", output)
+        self.assertIn("Hasil Kali: -6.0", output)
+        self.assertIn("Sampai jumpa.", output)
+
 
 class OperasiTests(unittest.TestCase):
     def test_tambah_kurang_negatif_desimal(self):
         self.assertEqual(tambah(-2, 0.5), -1.5)
         self.assertEqual(kurang(-2, -5), 3)
+
+    def test_kali_bagi_dan_nol(self):
+        self.assertEqual(kali(-2, 0.5), -1)
+        self.assertEqual(bagi(7, 2), 3.5)
+        with self.assertRaisesRegex(ValueError, "Pembagi tidak boleh nol"):
+            bagi(1, 0)
 
 
 if __name__ == "__main__":
