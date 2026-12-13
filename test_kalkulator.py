@@ -4,6 +4,7 @@ import unittest
 from unittest.mock import patch
 
 from kalkulator import main
+from operasi import kurang, tambah
 
 
 class MenuTests(unittest.TestCase):
@@ -23,6 +24,17 @@ class MenuTests(unittest.TestCase):
 
     def test_eof_menutup_dengan_pesan(self):
         self.assertIn("Input dihentikan.", self.jalankan([EOFError]))
+
+    def test_tambah_kurang_interaktif(self):
+        output = self.jalankan(["1", "2.5", "-1", "2", "7", "4", "0"])
+        self.assertIn("Hasil Tambah: 1.5", output)
+        self.assertIn("Hasil Kurang: 3.0", output)
+
+
+class OperasiTests(unittest.TestCase):
+    def test_tambah_kurang_negatif_desimal(self):
+        self.assertEqual(tambah(-2, 0.5), -1.5)
+        self.assertEqual(kurang(-2, -5), 3)
 
 
 if __name__ == "__main__":
